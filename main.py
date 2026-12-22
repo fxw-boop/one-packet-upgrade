@@ -21,8 +21,10 @@ def check(sentence: str) -> None:
     """Hold the entry to the gate before anything is written."""
     if sentence != sentence.strip():
         raise ValueError("entry has stray surrounding whitespace")
-    if "\n" in sentence:
+    if "\n" in sentence or "\r" in sentence:
         raise ValueError("entry must stay on one line")
+    if sentence.count(".") != 1 or not sentence.endswith("."):
+        raise ValueError("entry must be a single sentence ending in a period")
     if not 1 <= len(sentence) <= MAX_CHARS:
         raise ValueError(
             f"entry is {len(sentence)} characters, gate allows 1-{MAX_CHARS}"
